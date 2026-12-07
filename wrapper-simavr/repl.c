@@ -259,6 +259,9 @@ int main(int argc, char **argv)
 	}
 	memset(&ws_connect_info, 0, sizeof(ws_connect_info));
 	ws_connect_info.context = ws_context;
+	ws_connect_info.port = 8080;
+	ws_connect_info.address = "127.0.0.1";
+	ws_connect_info.path = "/hardshare/simboard/3C8379E1-6608-49F5-88CC-5BE9A4CDC9FE";
 	ws_connect_info.host = ws_connect_info.address;
 	ws_connect_info.origin = ws_connect_info.address;
 	ws_connect_info.protocol = ws_protocols[0].name;
