@@ -1,36 +1,46 @@
 cmake_minimum_required(VERSION 3.5)
-project(repl-simavr C)
+project(simboard-avr C)
 
-find_package(libwebsockets CONFIG REQUIRED)
-
-add_executable(${PROJECT_NAME}
-    repl.c
-)
-target_compile_options(${PROJECT_NAME} PUBLIC
-    -Wall
-)
+option(BUILD_REPL "Build repl-simavr (requires libwebsockets)" ON)
 
 # To use simavr
-target_include_directories(${PROJECT_NAME} PUBLIC
-    "/usr/local/include"
+include_directories("/usr/local/include")
+link_directories("/usr/local/lib")
+
+add_executable(arduino-simavr
+    arduino.c
 )
-target_link_directories(${PROJECT_NAME} PUBLIC
-    "/usr/local/lib"
+target_compile_options(arduino-simavr PUBLIC
+    -Wall
 )
-target_link_libraries(${PROJECT_NAME}
+target_link_libraries(arduino-simavr
     simavr
 )
 
-# To use libwebsockets
-if (websockets_shared)
-    target_link_libraries(${PROJECT_NAME}
-        websockets_shared
-        ${LIBWEBSOCKETS_DEP_LIBS}
+if (BUILD_REPL)
+    find_package(libwebsockets CONFIG REQUIRED)
+
+    add_executable(repl-simavr
+        repl.c
     )
-    add_dependencies(${PROJECT_NAME} websockets_shared)
-else()
-    target_link_libraries(${PROJECT_NAME}
-        websockets
-        ${LIBWEBSOCKETS_DEP_LIBS}
+    target_compile_options(repl-simavr PUBLIC
+        -Wall
     )
+    target_link_libraries(repl-simavr
+        simavr
+    )
+
+    # To use libwebsockets
+    if (websockets_shared)
+        target_link_libraries(repl-simavr
+            websockets_shared
+            ${LIBWEBSOCKETS_DEP_LIBS}
+        )
+        add_dependencies(repl-simavr websockets_shared)
+    else()
+        target_link_libraries(repl-simavr
+            websockets
+            ${LIBWEBSOCKETS_DEP_LIBS}
+        )
+    endif()
 endif()
