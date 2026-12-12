@@ -1,9 +1,15 @@
 *.pyc
 *.dSYM/
 *.elf
+*.o
 *.hex
+*.bin
+*.cod
+*.lst
 
 *~
 .DS_Store
 /.vscode/
 build/
+.pio/
+/examples/platformio/firmware/
