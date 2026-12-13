@@ -5,8 +5,8 @@ on:
     push:
     pull_request:
 jobs:
-    wrapper-simavr:
-        name: Build and test wrapper-simavr
+    avr:
+        name: Build and test avr
         runs-on: ubuntu-24.04
         steps:
             - uses: actions/checkout@v7
@@ -21,6 +21,6 @@ jobs:
                 make && sudo make install
             - name: Build
               run: |
-                cd wrapper-simavr
+                cd avr
                 mkdir build && cd build && cmake ..
                 make
